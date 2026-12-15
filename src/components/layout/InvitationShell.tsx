@@ -6,7 +6,7 @@ import { WeddingConfig, SupportedLanguage } from '@/types/wedding';
 import { AudioController } from './AudioController';
 import { WaxSealEnvelope } from '../envelope/WaxSealEnvelope';
 import { HeirloomAmbientBackground } from '../backgrounds/HeirloomAmbientBackground';
-import { resolveGuestContext, filterEventsForTier, GuestContext } from '@/lib/audience';
+import { resolveGuestContext, GuestContext } from '@/lib/audience';
 import { Globe } from 'lucide-react';
 
 interface InvitationShellProps {
@@ -23,19 +23,22 @@ function InvitationShellInner({ config, children }: InvitationShellProps) {
   const [hasCheckedStorage, setHasCheckedStorage] = useState(false);
 
   useEffect(() => {
-    // If a guest link is provided (e.g. ?to= or ?invite=), ALWAYS begin with the glowing envelope experience
-    const autoOpen = searchParams.get('opened') === 'true';
-    const isDirectGuestLink = searchParams.has('to') || searchParams.has('invite');
+    const timer = setTimeout(() => {
+      // If a guest link is provided (e.g. ?to= or ?invite=), ALWAYS begin with the glowing envelope experience
+      const autoOpen = searchParams.get('opened') === 'true';
+      const isDirectGuestLink = searchParams.has('to') || searchParams.has('invite');
 
-    if (!isDirectGuestLink) {
-      const stored = sessionStorage.getItem(`envelope_opened_${config.meta.id}`);
-      if (stored === 'true' || autoOpen) {
+      if (!isDirectGuestLink) {
+        const stored = sessionStorage.getItem(`envelope_opened_${config.meta.id}`);
+        if (stored === 'true' || autoOpen) {
+          setIsOpened(true);
+        }
+      } else if (autoOpen) {
         setIsOpened(true);
       }
-    } else if (autoOpen) {
-      setIsOpened(true);
-    }
-    setHasCheckedStorage(true);
+      setHasCheckedStorage(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [config.meta.id, searchParams]);
 
   const handleOpenComplete = () => {

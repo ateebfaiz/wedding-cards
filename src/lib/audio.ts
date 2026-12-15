@@ -14,6 +14,9 @@ class WeddingAudioManager {
   private sequenceTimer: number | null = null;
   private droneOscillators: OscillatorNode[] = [];
   private bgAudio: HTMLAudioElement | null = null;
+  private trackSrc: string = '/assets/audio/wedding-song-opt.mp3';
+  private trackStartAt: number = 0;
+  private startOffsetApplied: boolean = false;
 
   constructor() {
     // Context will initialize on first user gesture
@@ -295,6 +298,33 @@ class WeddingAudioManager {
   }
 
   /**
+   * Configures which music track is used and the initial start offset.
+   * Defaults remain the original wedding song at 0 seconds.
+   */
+  public setTrack(src: string, startAtSeconds: number = 0): void {
+    if (this.trackSrc === src && this.trackStartAt === startAtSeconds) return;
+
+    const wasPlaying = this.isPlaying;
+    this.trackSrc = src;
+    this.trackStartAt = Math.max(0, startAtSeconds);
+    this.startOffsetApplied = false;
+
+    if (this.bgAudio) {
+      try {
+        this.bgAudio.pause();
+      } catch {
+        // ignore
+      }
+      this.bgAudio = null;
+    }
+
+    if (wasPlaying) {
+      this.isPlaying = false;
+      this.startTraditionalMusic();
+    }
+  }
+
+  /**
    * Starts the celebratory wedding music track
    */
   public startTraditionalMusic(): void {
@@ -305,16 +335,43 @@ class WeddingAudioManager {
     if (typeof window !== 'undefined') {
       try {
         if (!this.bgAudio) {
-          this.bgAudio = new Audio('/assets/audio/wedding-song-opt.mp3');
+          this.bgAudio = new Audio(this.trackSrc);
           this.bgAudio.loop = true;
           this.bgAudio.preload = 'auto';
         }
         this.bgAudio.volume = this.isMuted ? 0 : 0.65;
-        const playPromise = this.bgAudio.play();
-        if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            console.warn('Audio play restricted by browser autoplay policy:', err);
-          });
+
+        const playNow = () => {
+          if (!this.bgAudio || !this.isPlaying) return;
+          const playPromise = this.bgAudio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch((err) => {
+              console.warn('Audio play restricted by browser autoplay policy:', err);
+            });
+          }
+        };
+
+        if (this.trackStartAt > 0 && !this.startOffsetApplied) {
+          const audio = this.bgAudio;
+          const applyOffsetAndPlay = () => {
+            if (!this.isPlaying) return;
+            try {
+              audio.currentTime = this.trackStartAt;
+            } catch {
+              // ignore seek failure
+            }
+            this.startOffsetApplied = true;
+            playNow();
+          };
+
+          if (audio.readyState >= 1) {
+            applyOffsetAndPlay();
+          } else {
+            audio.addEventListener('loadedmetadata', applyOffsetAndPlay, { once: true });
+            audio.load();
+          }
+        } else {
+          playNow();
         }
       } catch (e) {
         console.warn('Failed to start wedding audio:', e);

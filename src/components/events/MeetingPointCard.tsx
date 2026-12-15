@@ -15,12 +15,12 @@ export function MeetingPointCard({ meetingPoint, lang }: MeetingPointCardProps) 
   return (
     <div className="w-full my-5 py-5 border-y border-[#B5965A]/35 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div className="flex items-center gap-3.5">
-        <div className="w-10 h-10 rounded-full bg-[#702F3D]/10 text-[#702F3D] border border-[#702F3D]/30 flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-full bg-[var(--ceremony-accent-soft,rgba(112,47,61,0.1))] text-[var(--ceremony-label,#702F3D)] border border-[var(--ceremony-accent-border,rgba(112,47,61,0.3))] flex items-center justify-center shrink-0">
           <Compass className="w-5 h-5" />
         </div>
         <div>
           <span
-            className={`text-xs tracking-[0.15em] text-[#702F3D] font-black block ${
+            className={`text-xs tracking-[0.15em] text-[var(--ceremony-label,#702F3D)] font-black block ${
               lang === 'ur' ? 'font-sameer-zikran text-sm' : 'font-cinzel uppercase tracking-[0.25em]'
             }`}
           >
@@ -39,7 +39,7 @@ export function MeetingPointCard({ meetingPoint, lang }: MeetingPointCardProps) 
       <div className="flex items-center gap-3 shrink-0">
         <span
           dir="ltr"
-          className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold text-[#FFDF73] bg-[#702F3D] px-3.5 py-1.5 rounded-full shadow-2xs"
+          className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold text-[var(--ceremony-accent-contrast,#FFDF73)] bg-[var(--ceremony-accent,#702F3D)] px-3.5 py-1.5 rounded-full shadow-2xs"
         >
           <Clock className="w-3.5 h-3.5 text-[#DFBF73]" />
           <span>{displayTime}</span>

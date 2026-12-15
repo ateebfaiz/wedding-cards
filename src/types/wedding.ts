@@ -98,6 +98,11 @@ export interface ContactPerson {
   whatsappUrl?: string;
 }
 
+export interface NamedGuest {
+  name: LocalizedString;
+  location?: LocalizedString;
+}
+
 export interface WeddingConfig {
   meta: {
     id: string;
@@ -131,6 +136,8 @@ export interface WeddingConfig {
     closingBlessing: LocalizedString;
   };
   contacts?: ContactPerson[];
+  rsvpContacts?: NamedGuest[];
+  wellWishers?: NamedGuest[];
   eventInstructions?: LocalizedString;
   events: Record<string, WeddingEvent>;
   eventOrder: string[]; // ['nikkah', 'walima', 'baraat']

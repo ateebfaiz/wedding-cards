@@ -88,11 +88,11 @@ export const ateebNimraWeddingConfig: WeddingConfig = {
   },
   invitationIntro: {
     hostsLine: {
-      en: 'Respected Faiz Rasool Cheema & Yasmeen Tahira',
+      en: 'Mr. & Mrs. Faiz Rasool Cheema',
       ur: 'محترم فیض رسول چیمہ اور یاسمین طاہرہ',
     },
     greetingLine: {
-      en: 'Request the pleasure of your company and heartfelt prayers at the wedding festivities of their beloved son',
+      en: 'request the honor of your company to celebrate the wedding festivities of their beloved son',
       ur: 'مسرت کے اس مبارک موقع پر اپنے فرزندِ ارجمند کی تقریبِ مسرت میں آپ کی باوقار شرکت اور دعاؤں کے طلبگار ہیں',
     },
     celebrationLine: {
@@ -104,6 +104,54 @@ export const ateebNimraWeddingConfig: WeddingConfig = {
       ur: 'آپ کی تشریف آوری اور پُرخلوص دعائیں ہمارے لیے باعثِ برکت ہوں گی',
     },
   },
+  rsvpContacts: [
+    {
+      name: { en: 'Shahzad Cheema', ur: 'شہزاد چیمہ' },
+      location: { en: 'UK', ur: 'برطانیہ' },
+    },
+    {
+      name: { en: 'Nadeem Bhatti', ur: 'ندیم بھٹی' },
+      location: { en: 'Sialkot', ur: 'سیالکوٹ' },
+    },
+    {
+      name: { en: 'Hazeef Faiz Cheema', ur: 'حذیف فیض چیمہ' },
+    },
+    {
+      name: { en: 'Muneeb Faiz Cheema', ur: 'منیب فیض چیمہ' },
+    },
+    {
+      name: { en: 'Samr Faiz Cheema', ur: 'ثمر فیض چیمہ' },
+    },
+    {
+      name: { en: 'Abdul Hadi Cheema', ur: 'عبد الہادی چیمہ' },
+    },
+    {
+      name: { en: 'Abdul Moiz Cheema', ur: 'عبد المعیز چیمہ' },
+    },
+  ],
+  wellWishers: [
+    {
+      name: { en: 'Sikandar Dhillu', ur: 'سکندر دھلو' },
+      location: { en: 'Saudi Arabia', ur: 'سعودی عرب' },
+    },
+    {
+      name: { en: 'Jamshaid Bajwa', ur: 'جمشید باجوہ' },
+      location: { en: 'Italy', ur: 'اٹلی' },
+    },
+    {
+      name: { en: 'Shahzaib Bajwa', ur: 'شہزائب باجوہ' },
+      location: { en: 'Dubai', ur: 'دبئی' },
+    },
+    {
+      name: { en: 'Shafaqat Rasool Cheema', ur: 'شفقت رسول چیمہ' },
+    },
+    {
+      name: { en: 'Saeed Rasool Cheema', ur: 'سعید رسول چیمہ' },
+    },
+    {
+      name: { en: 'Zahid Rasool Cheema', ur: 'زاہد رسول چیمہ' },
+    },
+  ],
   eventInstructions: {
     en: 'Please come on time and follow our lead and the details and event details on the map in your personalized invitation card.',
     ur: 'براہِ کرم وقت کی پابندی فرمائیں، ہماری رہنمائی پر عمل کریں اور اپنے ذاتی دعوتی کارڈ پر دیے گئے نقشے اور تقریب کی تفصیلات ملاحظہ فرمائیں۔',
@@ -265,49 +313,62 @@ export const ateebNimraWeddingConfig: WeddingConfig = {
         ur: 'دعوتِ ولیمہ',
       },
       ceremonyType: {
-        en: 'Celebratory Evening Banquet',
-        ur: 'پُروقار ضیافتِ ولیمہ',
+        en: 'Celebratory Walima Lunch',
+        ur: 'پُروقار ضیافتِ ولیمہ (ظہرانہ)',
       },
-      dateISO: '2026-12-25T20:00:00+05:00',
+      dateISO: '2026-12-27T13:00:00+05:00',
       formattedDate: {
-        en: 'Friday, 25 December 2026',
-        ur: 'جمعۃ المبارک، 25 دسمبر 2026',
+        en: 'Sunday, 27 December 2026 (Lunch)',
+        ur: 'اتوار، 27 دسمبر 2026 (ظہرانہ)',
       },
       timezone: 'Asia/Karachi',
       invitationNote: {
-        en: 'Respected Faiz Rasool Cheema & Yasmeen Tahira solicit the honor of your presence and blessings at the Walima Reception of their son Ateeb Faiz with Nimra Javed.',
-        ur: 'محترم فیض رسول چیمہ اور یاسمین طاہرہ اپنے فرزند اطیب فیض کی دعوتِ ولیمہ (ہمراہ نمرہ جاوید) میں آپ کی شرکت اور دعاؤں کے متمنی ہیں۔',
+        en: 'Mr. & Mrs. Faiz Rasool Cheema request the honor of your company to celebrate the Walima of their beloved son Ateeb Faiz with Nimra Javed.',
+        ur: 'محترم فیض رسول چیمہ و یاسمین طاہرہ اپنے فرزندِ ارجمند اطیب فیض کی دعوتِ ولیمہ (ہمراہ نمرہ جاوید) میں آپ کی باوقار شرکت اور پُرخلوص دعاؤں کے متمنی ہیں۔',
       },
       venue: {
         name: {
-          en: 'Walima Reception',
-          ur: 'دعوتِ ولیمہ',
+          en: 'Ashraf Palace',
+          ur: 'اشرف پیلس',
         },
         hallOrSection: {
-          en: 'Night Function (Times & Dishes will be updated soon)',
-          ur: 'رات کا فنکشن (اوقات اور کھانوں کی تفصیلات جلد اپ ڈیٹ کی جائیں گی)',
+          en: 'Reception 1:00 PM • Lunch 2:00 PM',
+          ur: 'استقبالیہ 1:00 بجے • ضیافتِ طعام 2:00 بجے',
         },
         address: {
-          en: 'Night function, times and dishes will be updated soon',
-          ur: 'رات کا فنکشن، اوقات اور کھانوں کی تفصیلات جلد اپ ڈیٹ کی جائیں گی',
+          en: 'Ashraf Palace, G.T Road, Borewali',
+          ur: 'اشرف پیلس، جی ٹی روڈ، بورے والی',
         },
         city: {
-          en: 'Wazirabad / Gujranwala',
-          ur: 'وزیرآباد / گوجرانوالہ',
+          en: 'Borewali, Wazirabad / Gujranwala',
+          ur: 'بورے والی، وزیرآباد / گوجرانوالہ',
         },
-        googleMapsUrl: 'https://maps.google.com/?q=Wazirabad',
+        googleMapsUrl: 'https://share.google/JJLXjgeS1jexZjLMm',
       },
       schedule: [
         {
-          time: 'Night Function',
-          timeUrdu: 'رات کا وقت',
+          time: '01:00 PM',
+          timeUrdu: 'دوپہر 1:00 بجے',
           title: {
-            en: 'Walima Reception & Banquet',
-            ur: 'آمدِ مہمانان و ضیافتِ ولیمہ',
+            en: 'Reception of Guests',
+            ur: 'آمدِ مہمانان و استقبالیہ',
           },
           description: {
-            en: 'Dishes and detailed night times will be updated soon.',
-            ur: 'کھانوں اور رات کے اوقات کی تفصیلی شیڈول جلد اپ ڈیٹ کر دیا جائے گا۔',
+            en: 'Warm welcome and reception of family and esteemed guests',
+            ur: 'خوش آمدید اور پُروقار استقبالیہ',
+          },
+          iconName: 'reception',
+        },
+        {
+          time: '02:00 PM',
+          timeUrdu: 'دوپہر 2:00 بجے',
+          title: {
+            en: 'Walima Lunch',
+            ur: 'ضیافتِ طعام',
+          },
+          description: {
+            en: 'Traditional celebratory lunch with family and friends',
+            ur: 'پُرتکلف ضیافت اور مبارکباد',
           },
           iconName: 'dinner',
         },
@@ -321,33 +382,37 @@ export const ateebNimraWeddingConfig: WeddingConfig = {
         ur: 'آمدِ بارات و تقریبِ رخصتی',
       },
       ceremonyType: {
-        en: 'Daylight Wedding Ceremony',
-        ur: 'پُروقار دن کی تقریبِ بارات',
+        en: 'Daylight Wedding Ceremony • Sehra Bandi & Departure',
+        ur: 'پُروقار دن کی تقریبِ بارات • سہرا بندی و روانگی',
       },
       dateISO: '2026-12-26T12:00:00+05:00',
       formattedDate: {
-        en: 'Saturday, 26 December 2026',
-        ur: 'ہفتہ، 26 دسمبر 2026',
+        en: 'Saturday, 26 December 2026 (Daylight)',
+        ur: 'ہفتہ، 26 دسمبر 2026 (دن کا وقت)',
       },
       timezone: 'Asia/Karachi',
       invitationNote: {
-        en: 'We warmly invite you to join the wedding procession and celebrate the marriage of Ateeb Faiz and Nimra Javed with heartfelt prayers and joy.',
-        ur: 'اطیب فیض اور نمرہ جاوید کی تقریبِ بارات میں شرکت فرما کر ہماری خوشیوں کو دوبالا کریں اور نو بیاہتا جوڑے کو اپنی دعاؤں سے نوازیں۔',
+        en: 'Mr. & Mrs. Faiz Rasool Cheema request the honor of your company to celebrate the Wedding Ceremony of their beloved son Ateeb Faiz with Nimra Javed. Sehra Bandi at 12:00 PM, Departure of Baraat at 1:00 PM.',
+        ur: 'محترم فیض رسول چیمہ و یاسمین طاہرہ اپنے فرزندِ ارجمند اطیب فیض کی تقریبِ شادی (ہمراہ نمرہ جاوید) میں آپ کی باوقار شرکت اور پُرخلوص دعاؤں کے متمنی ہیں۔ سہرا بندی دوپہر 12:00 بجے، روانگیِ بارات دوپہر 1:00 بجے۔',
       },
       venue: {
         name: {
           en: 'Ashraf Palace',
           ur: 'اشرف پیلس',
         },
+        hallOrSection: {
+          en: 'Sehra Bandi 12:00 PM • Departure 1:00 PM',
+          ur: 'سہرا بندی 12:00 بجے • روانگی 1:00 بجے',
+        },
         address: {
-          en: 'Ashraf Palace daylight function, times of barat, walima and dishes will be updated soon',
-          ur: 'اشرف پیلس دن کا فنکشن، بارات، ولیمہ کے اوقات اور کھانوں کی تفصیلات جلد اپ ڈیٹ کی جائیں گی',
+          en: 'Ashraf Palace, G.T Road, Borewali',
+          ur: 'اشرف پیلس، جی ٹی روڈ، بورے والی',
         },
         city: {
-          en: 'Wazirabad / Gujranwala',
-          ur: 'وزیرآباد / گوجرانوالہ',
+          en: 'Borewali, Wazirabad / Gujranwala',
+          ur: 'بورے والی، وزیرآباد / گوجرانوالہ',
         },
-        googleMapsUrl: 'https://maps.google.com/?q=Ashraf+Palace+Wazirabad',
+        googleMapsUrl: 'https://share.google/JJLXjgeS1jexZjLMm',
       },
       meetingPoint: {
         title: {
@@ -355,24 +420,37 @@ export const ateebNimraWeddingConfig: WeddingConfig = {
           ur: 'اشرف پیلس مین فوائر',
         },
         location: {
-          en: 'Ashraf Palace Daylight Function Gate',
-          ur: 'اشرف پیلس گیٹ',
+          en: 'Ashraf Palace, G.T Road, Borewali',
+          ur: 'اشرف پیلس، جی ٹی روڈ، بورے والی',
         },
-        assemblyTime: 'Daylight',
-        assemblyTimeUrdu: 'دن کے وقت',
-        directionsUrl: 'https://maps.google.com/?q=Ashraf+Palace+Wazirabad',
+        assemblyTime: '12:00 PM',
+        assemblyTimeUrdu: 'دوپہر 12:00 بجے',
+        directionsUrl: 'https://share.google/JJLXjgeS1jexZjLMm',
       },
       schedule: [
         {
-          time: 'Daylight Function',
-          timeUrdu: 'دن کا وقت',
+          time: '12:00 PM',
+          timeUrdu: 'دوپہر 12:00 بجے',
           title: {
-            en: 'Arrival of Baraat & Banquet',
-            ur: 'آمدِ بارات و ضیافتِ طعام',
+            en: 'Sehra Bandi',
+            ur: 'سہرا بندی',
           },
           description: {
-            en: 'Daylight function at Ashraf Palace. Times and dishes will be updated soon.',
-            ur: 'اشرف پیلس دن کا فنکشن۔ بارات کے اوقات اور کھانوں کی تفصیلات جلد اپ ڈیٹ کی جائیں گی۔',
+            en: 'The ceremonial turban tying and blessings for the groom',
+            ur: 'دولہا کی سہرا بندی اور دعائے خیر',
+          },
+          iconName: 'ceremony',
+        },
+        {
+          time: '01:00 PM',
+          timeUrdu: 'دوپہر 1:00 بجے',
+          title: {
+            en: 'Departure of Baraat',
+            ur: 'روانگیِ بارات',
+          },
+          description: {
+            en: 'The wedding procession departs for the bride’s home',
+            ur: 'بارات روانہ ہوگی',
           },
           iconName: 'celebration',
         },
@@ -394,10 +472,10 @@ export const ateebNimraWeddingConfig: WeddingConfig = {
         enabled: true,
         currentStage: 'Assembly',
         statusNote: {
-          en: 'Daylight function at Ashraf Palace. Times will be updated soon.',
-          ur: 'اشرف پیلس دن کا فنکشن۔ اوقات جلد اپ ڈیٹ کیے جائیں گے۔',
+          en: 'Sehra Bandi at 12:00 PM and Departure at 1:00 PM from Ashraf Palace, G.T Road, Borewali.',
+          ur: 'سہرا بندی دوپہر 12:00 بجے اور روانگی دوپہر 1:00 بجے اشرف پیلس، جی ٹی روڈ، بورے والی سے۔',
         },
-        liveMapUrl: 'https://maps.google.com/?q=Ashraf+Palace+Wazirabad',
+        liveMapUrl: 'https://share.google/JJLXjgeS1jexZjLMm',
       },
     },
   },

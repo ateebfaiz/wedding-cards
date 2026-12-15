@@ -14,13 +14,13 @@ export function ScheduleTimeline({ schedule, lang }: ScheduleTimelineProps) {
   const getIcon = (name?: string) => {
     switch (name) {
       case 'reception':
-        return <Users className="w-4 h-4 text-[#545B43]" />;
+        return <Users className="w-4 h-4 text-[var(--ceremony-label,#545B43)]" />;
       case 'ceremony':
-        return <Heart className="w-4 h-4 text-[#702F3D]" />;
+        return <Heart className="w-4 h-4 text-[var(--ceremony-label,#702F3D)]" />;
       case 'dinner':
         return <Utensils className="w-4 h-4 text-[#B5965A]" />;
       case 'departure':
-        return <Moon className="w-4 h-4 text-[#702F3D]" />;
+        return <Moon className="w-4 h-4 text-[var(--ceremony-label,#702F3D)]" />;
       default:
         return <Clock className="w-4 h-4 text-[#B5965A]" />;
     }
@@ -31,7 +31,7 @@ export function ScheduleTimeline({ schedule, lang }: ScheduleTimelineProps) {
       {/* Clean Section Header */}
       <div className="flex flex-col items-start mb-4">
         <span
-          className={`text-xs tracking-[0.15em] text-[#702F3D] font-black flex items-center gap-1.5 mb-1 ${
+          className={`text-xs tracking-[0.15em] text-[var(--ceremony-label,#702F3D)] font-black flex items-center gap-1.5 mb-1 ${
             lang === 'ur' ? 'font-sameer-zikran text-sm' : 'font-cinzel uppercase tracking-[0.25em]'
           }`}
         >
@@ -65,7 +65,7 @@ export function ScheduleTimeline({ schedule, lang }: ScheduleTimelineProps) {
                 title="Tap milestone to hear harmonic note"
               >
                 {/* Node Badge Centered on Guide Line */}
-                <div className="absolute left-2 top-2.5 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FAF7F2] border-2 border-[#B5965A] shadow-xs flex items-center justify-center shrink-0 z-10 group-hover:scale-110 group-hover:border-[#702F3D] group-hover:shadow-[0_0_15px_rgba(181,150,90,0.6)] transition-all">
+                <div className="absolute left-2 top-2.5 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--ceremony-wash,#FAF7F2)] border-2 border-[#B5965A] shadow-xs flex items-center justify-center shrink-0 z-10 group-hover:scale-110 group-hover:border-[var(--ceremony-accent,#702F3D)] group-hover:shadow-[0_0_15px_rgba(181,150,90,0.6)] transition-all">
                   {getIcon(item.iconName)}
                 </div>
 
@@ -73,14 +73,14 @@ export function ScheduleTimeline({ schedule, lang }: ScheduleTimelineProps) {
                 <div className="ml-14 sm:ml-16 w-full">
                   <div className="flex flex-wrap items-baseline gap-2 sm:gap-3 mb-0.5">
                     <h3
-                      className={`text-lg sm:text-xl font-bold text-[#2E050B] group-hover:text-[#702F3D] transition-colors ${
+                      className={`text-lg sm:text-xl font-bold text-[#2E050B] group-hover:text-[var(--ceremony-label,#702F3D)] transition-colors ${
                         lang === 'ur' ? 'font-sameer-zikran text-2xl' : 'font-playfair'
                       }`}
                     >
                       {item.title[lang]}
                     </h3>
 
-                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#545B43]/10 border border-[#545B43]/30 text-[#545B43] text-xs font-sans font-bold shadow-2xs group-hover:bg-[#702F3D]/10 group-hover:border-[#702F3D]/30 group-hover:text-[#702F3D] transition-colors">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[var(--ceremony-accent-soft,rgba(84,91,67,0.1))] border border-[var(--ceremony-accent-border,rgba(84,91,67,0.3))] text-[var(--ceremony-label,#545B43)] text-xs font-sans font-bold shadow-2xs group-hover:bg-[var(--ceremony-accent-soft,rgba(112,47,61,0.1))] group-hover:border-[var(--ceremony-accent-border,rgba(112,47,61,0.3))] group-hover:text-[var(--ceremony-label,#702F3D)] transition-colors">
                       <Clock className="w-3 h-3 text-[#B5965A]" />
                       <span>{displayTime}</span>
                     </div>

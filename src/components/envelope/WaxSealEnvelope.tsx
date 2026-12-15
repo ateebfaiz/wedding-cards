@@ -23,6 +23,11 @@ export function WaxSealEnvelope({
 }: WaxSealEnvelopeProps) {
   const [stage, setStage] = useState<'idle' | 'cracking' | 'opening' | 'revealed'>('idle');
 
+  const isReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const handleOpen = () => {
     if (stage !== 'idle') return;
 
@@ -31,8 +36,8 @@ export function WaxSealEnvelope({
     weddingAudio.playWaxSealCrack();
     weddingAudio.startTraditionalMusic();
 
-    // Trigger celebratory confetti with a slight delay
-    if (triggerConfetti) {
+    // Trigger celebratory confetti with a slight delay (disabled for reduced motion)
+    if (triggerConfetti && !isReducedMotion()) {
       setTimeout(() => {
         fireWeddingConfetti();
       }, 450);
@@ -54,16 +59,28 @@ export function WaxSealEnvelope({
     e.stopPropagation();
     setStage('revealed');
     weddingAudio.startTraditionalMusic();
-    if (triggerConfetti) {
+    if (triggerConfetti && !isReducedMotion()) {
       fireWeddingConfetti();
     }
     onOpenComplete();
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleOpen();
+    }
+  };
+
   return (
     <div
       onClick={handleOpen}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center py-4 px-3 sm:py-6 sm:px-6 overflow-y-auto sm:overflow-hidden select-none cursor-pointer bg-[#050B14]/95 transition-opacity duration-700"
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label={config.seal.openPrompt[lang]}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center py-4 px-3 sm:py-6 sm:px-6 overflow-y-auto sm:overflow-hidden select-none cursor-pointer bg-[#050B14]/95 transition-opacity duration-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFBF73]/70"
     >
       {/* Background Ambience Texture: Moroccan Pattern Backdrop */}
       <div
@@ -163,7 +180,7 @@ export function WaxSealEnvelope({
               className={`absolute inset-0 rounded-full border border-[#DFBF73]/70 transition-all duration-500 ${
                 stage === 'cracking'
                   ? 'scale-140 border-[#DFBF73] bg-[#DFBF73]/15'
-                  : 'group-hover:scale-115 group-hover:border-[#FFDF73] animate-ping opacity-35'
+                  : 'group-hover:scale-115 group-hover:border-[#FFDF73] motion-safe:animate-ping motion-reduce:opacity-30 opacity-35'
               }`}
             />
           </div>
@@ -182,7 +199,7 @@ export function WaxSealEnvelope({
             <button
               type="button"
               onClick={handleSkip}
-              className="text-[10px] sm:text-[11px] text-[#EFE8DA]/80 hover:text-[#FFDF73] font-cinzel tracking-wider px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full border border-[#DFBF73]/40 bg-[#081226]/80 hover:border-[#DFBF73]/80 hover:bg-[#0D1B36] transition-all cursor-pointer shadow-md"
+              className="text-[10px] sm:text-[11px] text-[#EFE8DA]/80 hover:text-[#FFDF73] font-cinzel tracking-wider px-4 sm:px-5 py-2 min-h-9 rounded-full border border-[#DFBF73]/40 bg-[#081226]/80 hover:border-[#DFBF73]/80 hover:bg-[#0D1B36] transition-all cursor-pointer shadow-md"
             >
               {lang === 'ur' ? 'براہِ راست دعوت نامہ کھولیں ➔' : 'Skip to Invitation ➔'}
             </button>

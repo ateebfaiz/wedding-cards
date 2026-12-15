@@ -22,9 +22,12 @@ export function EventNavigationHeader({
   const [isPlaying, setIsPlaying] = React.useState(false);
 
   React.useEffect(() => {
-    if (weddingAudio && typeof weddingAudio.isMusicPlaying === 'function') {
-      setIsPlaying(weddingAudio.isMusicPlaying());
-    }
+    const timer = setTimeout(() => {
+      if (weddingAudio && typeof weddingAudio.isMusicPlaying === 'function') {
+        setIsPlaying(weddingAudio.isMusicPlaying());
+      }
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleToggleAudio = () => {

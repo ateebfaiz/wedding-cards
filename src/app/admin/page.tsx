@@ -27,9 +27,12 @@ export default function AdminInvitePage() {
   const [origin, setOrigin] = useState('https://weddingcards.app');
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setOrigin(window.location.origin);
-    }
+    const timer = setTimeout(() => {
+      if (typeof window !== 'undefined') {
+        setOrigin(window.location.origin);
+      }
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const isSingleEvent = tier === 'walima' || tier === 'nikkah' || tier === 'baraat';

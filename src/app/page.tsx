@@ -8,13 +8,14 @@ import { InvitationShell } from '@/components/layout/InvitationShell';
 import { filterEventsForTier } from '@/lib/audience';
 import { weddingAudio } from '@/lib/audio';
 import { calculateCountdown } from '@/lib/utils';
+import { getCeremonyTheme, ceremonyCssVars } from '@/lib/ceremonyTheme';
+import { ContactsSection } from '@/components/common/ContactsSection';
+import { RsvpSection } from '@/components/events/RsvpSection';
 import {
   Calendar,
   ArrowRight,
   MapPin,
   Clock,
-  Phone,
-  MessageCircle,
 } from 'lucide-react';
 
 function HomeCardContent() {
@@ -135,7 +136,7 @@ function HomeCardContent() {
               {/* Refined Amper-Knot Divider */}
               <div className="flex items-center justify-center gap-3 text-[#B5965A] my-2">
                 <span className="w-16 h-[1px] bg-gradient-to-r from-transparent to-[#B5965A]/60" />
-                <span className={`text-2xl sm:text-3xl text-[#702F3D] ${lang === 'ur' ? 'font-sameer-zikran' : 'font-serif italic'}`}>
+                <span className={`text-[#702F3D] ${lang === 'ur' ? 'font-sameer-zikran text-2xl sm:text-3xl' : 'font-script text-4xl sm:text-5xl leading-none'}`}>
                   {lang === 'ur' ? 'اور' : '&'}
                 </span>
                 <span className="w-16 h-[1px] bg-gradient-to-l from-transparent to-[#B5965A]/60" />
@@ -174,7 +175,7 @@ function HomeCardContent() {
             {/* 6. Wedding Event Overview (Distinct Event Invitation Cards in Chronological Order) */}
             <div className="my-8 space-y-4 text-start">
               <div className="text-center mb-4">
-                <span className="text-xs sm:text-sm uppercase tracking-[0.25em] text-[#702F3D] font-sans font-bold">
+                <span className={`text-xs sm:text-sm text-[#702F3D] ${lang === 'ur' ? 'font-sameer-zikran text-base tracking-normal' : 'font-marcellus uppercase tracking-[0.25em]'}`}>
                   {lang === 'ur' ? 'تقریباتِ شادی' : 'Wedding Ceremonies'}
                 </span>
               </div>
@@ -183,24 +184,14 @@ function HomeCardContent() {
                 const event = config.events[eventId];
                 if (!event) return null;
 
-                const accentBorder =
-                  event.slug === 'nikkah'
-                    ? 'border-[#545B43]/40 hover:border-[#545B43]'
-                    : event.slug === 'baraat'
-                    ? 'border-[#702F3D]/40 hover:border-[#702F3D]'
-                    : 'border-[#B5965A]/40 hover:border-[#B5965A]';
-
-                const badgeBg =
-                  event.slug === 'nikkah'
-                    ? 'bg-[#545B43] text-white'
-                    : event.slug === 'baraat'
-                    ? 'bg-[#702F3D] text-white'
-                    : 'bg-[#B5965A] text-white';
+                const theme = getCeremonyTheme(event.slug);
 
                 return (
                   <div
                     key={event.id}
-                    className={`p-6 rounded-2xl border bg-[#FCFAF6]/90 backdrop-blur-xs transition-all shadow-[0_6px_20px_rgba(52,44,38,0.05)] ${accentBorder}`}
+                    data-ceremony={event.slug}
+                    style={ceremonyCssVars(theme) as React.CSSProperties}
+                    className="p-6 rounded-2xl border border-[var(--ceremony-accent-border,rgba(181,150,90,0.4))] hover:border-[var(--ceremony-accent,#B5965A)] bg-[#FCFAF6]/90 backdrop-blur-xs transition-all shadow-[0_6px_20px_rgba(52,44,38,0.05)]"
                   >
                     {(() => {
                       const countdown = calculateCountdown(event.dateISO);
@@ -210,7 +201,7 @@ function HomeCardContent() {
                             <span className="text-[11px] uppercase tracking-[0.2em] text-[#81776B] font-sans font-bold">
                               {event.ceremonyType[lang]}
                             </span>
-                            <span className={`text-[10px] font-sans font-bold uppercase tracking-wider px-3 py-0.5 rounded-full ${badgeBg}`}>
+                            <span className="text-[10px] font-marcellus font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-[var(--ceremony-accent,#B5965A)] text-white">
                               {event.slug.toUpperCase()}
                             </span>
                           </div>
@@ -305,75 +296,15 @@ function HomeCardContent() {
 
             {/* 8. Contact & Information RSVP Section */}
             {config.contacts && config.contacts.length > 0 && (
-              <div className="w-full my-6 py-6 border-t border-[#B5965A]/35 text-start">
-                <div className="mb-4">
-                  <span
-                    className={`text-xs tracking-[0.15em] text-[#702F3D] font-black block ${
-                      lang === 'ur' ? 'font-sameer-zikran text-sm' : 'font-cinzel uppercase tracking-[0.25em]'
-                    }`}
-                  >
-                    {lang === 'ur' ? 'رابطہ و معلومات' : 'Contact & Information'}
-                  </span>
-                  <h3
-                    className={`text-xl sm:text-2xl font-black text-[#2E050B] mt-1 ${
-                      lang === 'ur' ? 'font-sameer-zikran text-3xl' : 'font-playfair'
-                    }`}
-                  >
-                    {lang === 'ur' ? 'کسی بھی رہنمائی کے لیے رابطہ فرمائیں' : 'For Inquiries & Guidance'}
-                  </h3>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  {config.contacts.map((contact, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-2xl border border-[#B5965A]/30 bg-[#FCFAF6]/70 backdrop-blur-xs flex flex-col justify-between shadow-2xs"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <span
-                            className={`text-sm sm:text-base font-bold text-[#2E050B] ${
-                              lang === 'ur' ? 'font-sameer-zikran text-lg' : 'font-sans'
-                            }`}
-                          >
-                            {contact.name[lang]}
-                          </span>
-                          {contact.relation && (
-                            <span className="text-[10px] text-[#702F3D] font-sans font-bold px-2 py-0.5 rounded-full bg-[#FAF7F2] border border-[#B5965A]/25">
-                              {contact.relation[lang]}
-                            </span>
-                          )}
-                        </div>
-                        <span className="text-xs text-[#5A4D41] font-mono tracking-wide block mb-3 font-semibold">
-                          {contact.phone}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2 pt-2 border-t border-[#B5965A]/20">
-                        <a
-                          href={`tel:${contact.phone}`}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[#342C26] text-[#F8F5EE] text-[11px] font-sans font-semibold hover:bg-[#545B43] transition-colors"
-                        >
-                          <Phone className="w-3 h-3" />
-                          <span>{lang === 'ur' ? 'کال کریں' : 'Call'}</span>
-                        </a>
-                        {contact.whatsappUrl && (
-                          <a
-                            href={contact.whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-[#25D366] text-white text-[11px] font-sans font-semibold hover:bg-[#1EBE5D] transition-colors shadow-2xs"
-                          >
-                            <MessageCircle className="w-3 h-3" />
-                            <span>WhatsApp</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <ContactsSection contacts={config.contacts} lang={lang} />
             )}
+
+            <RsvpSection
+              rsvpContacts={config.rsvpContacts}
+              wellWishers={config.wellWishers}
+              lang={lang}
+              theme={getCeremonyTheme('nikkah')}
+            />
 
             {/* 9. Family Closing Blessing */}
             <div className="pt-6 border-t border-[#B5965A]/25 text-center space-y-1.5">

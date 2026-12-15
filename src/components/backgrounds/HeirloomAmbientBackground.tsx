@@ -6,10 +6,13 @@ import Image from 'next/image';
 interface HeirloomAmbientBackgroundProps {
   opacityMultiplier?: number;
   variant?: 'homepage' | 'invitation';
+  ceremony?: 'nikkah' | 'walima' | 'baraat';
 }
 
 export function HeirloomAmbientBackground({
   opacityMultiplier = 1,
+  variant,
+  ceremony,
 }: HeirloomAmbientBackgroundProps) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
@@ -27,6 +30,47 @@ export function HeirloomAmbientBackground({
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
+
+  if (ceremony === 'walima' || ceremony === 'baraat') {
+    return (
+      <div className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[#FBF6EC]">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FDF8EE] via-[#F8EFDF] to-[#F1E4CC]" />
+        <div
+          className="absolute inset-0 opacity-[0.1] mix-blend-multiply"
+          style={{
+            backgroundImage: 'url(/assets/backgrounds/moroccan-pattern-bg.webp)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] sm:w-[900px] h-[420px] sm:h-[560px] bg-gradient-to-b from-[#F3DFB8]/70 via-[#F7EBD2]/40 to-transparent rounded-full blur-3xl" />
+        <div className="absolute top-1/3 -left-32 w-80 h-80 bg-[#EFD9B0]/55 rounded-full blur-3xl" />
+        <div className="absolute bottom-10 -right-32 w-96 h-96 bg-[#F0DFC2]/55 rounded-full blur-3xl" />
+        <div
+          className="absolute top-1/2 left-1/2 transition-transform duration-700 ease-out"
+          style={{
+            transform: `translate3d(calc(-50% + ${offset.x}px), calc(-50% + ${offset.y}px), 0)`,
+          }}
+        >
+          <div className="relative w-[620px] h-[620px] sm:w-[900px] sm:h-[900px] animate-spin-slow-cw">
+            <Image
+              src="/assets/mandalas/decorative-golden-mandala.webp"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(max-width: 768px) 620px, 900px"
+              className="object-contain"
+              style={{ opacity: 0.16 * opacityMultiplier }}
+            />
+          </div>
+        </div>
+        <div className="absolute inset-0 bg-[#FBF6EC]/30 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_45%,rgba(248,239,223,0.75)_82%,rgba(243,232,212,0.94)_100%]" />
+      </div>
+    );
+  }
+
+  void variant;
 
   return (
     <div className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0 bg-[#F8F5EE]">

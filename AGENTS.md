@@ -13,21 +13,23 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Please refer to the comprehensive handbook at [agents/claude.md](file:///home/ateeb/wedding-cards/agents/claude.md) for full architectural guidelines, color tokens, and invariants.
 
 ## Core Rules & Invariants Summary:
-1. **Design System:** Contemporary Heirloom Stationery (Warm Paper `#F8F5EE`, Deep Espresso Ink `#342C26`, Antique Gold `#B5965A`, Ceremony Accents: Olive `#545B43`, Burgundy `#702F3D`, Champagne `#CBB994`).
+1. **Design System:** Contemporary Heirloom Stationery (Warm Paper `#F8F5EE`, Deep Espresso Ink `#342C26`, Antique Gold `#B5965A`, Ceremony Accents: Olive `#545B43`, Burgundy `#702F3D`, Champagne `#CBB994`). Per-ceremony tokens live in `src/lib/ceremonyTheme.ts` and cascade via `--ceremony-*` CSS variables.
 2. **Couples & Parentage:** **Ateeb Faiz** (`اطیب فیض`) s/o Respected Faiz Rasool Cheema & Yasmeen Tahira (`محترم فیض رسول چیمہ اور یاسمین طاہرہ`); **Nimra Javed** (`نمرہ جاوید`) d/o Javed Iqbal Sultani & Zahida Parveen (`جاوید اقبال سلطانی اور زاہدہ پروین`).
-3. **Ceremony Timing Standard:**
-   - **Nikkah Ceremony:** Tuesday, 1 December 2026 — Daylight Function (11:00 AM onwards).
-   - **The Wedding Baraat:** Saturday, 26 December 2026 — Daylight Function at Ashraf Palace.
-   - **Walima Reception:** Friday, 25 December 2026 — Night Function Banquet.
-   - All ceremonies except Walima are daylight functions.
-4. **Unwrapped Full-Bleed Stationery:** Never box the page inside a card-inside-a-card wrapper. Content flows naturally across the screen with dual rotating celestial mandalas and ambient frosted flares (`bg-[#F8F5EE]/45 backdrop-blur-[2px]`).
-5. **Urdu Typography Standard:**
+3. **Ceremony Timing Standard (Chronological):**
+   - **Nikkah Ceremony:** Tuesday, 1 December 2026 — Daylight Function (11:00 AM onwards) at Javed Iqbal Sultani Sahib's House, Veroke Cheema. **Legacy path frozen; do not redesign without explicit request.**
+   - **The Wedding Baraat:** Saturday, 26 December 2026 — Sehra Bandi 12:00 PM, Departure 1:00 PM at Ashraf Palace, G.T Road, Borewali (`https://share.google/JJLXjgeS1jexZjLMm`).
+   - **Walima Reception:** Sunday, 27 December 2026 — Reception 1:00 PM, Lunch 2:00 PM at Ashraf Palace, G.T Road, Borewali (`https://share.google/JJLXjgeS1jexZjLMm`).
+4. **Redesigned Ceremony Architecture:** Walima & Baraat render via `CeremonyInvitation` / `CeremonyHero` / `CeremonyProgression` / `RsvpSection`; Nikkah continues to use the untouched legacy `EventHero` body. Homepage uses themed ceremony cards plus the shared Contacts/RSVP sections.
+5. **Unwrapped Full-Bleed Stationery:** Never box the page inside a card-inside-a-card wrapper. Content flows naturally across the screen with rotating mandalas and frosted ambient flares.
+6. **Urdu Typography Standard:**
    - Primary Urdu Display Headings: `AA Sameer Zikran` (`.font-sameer-zikran` / `.font-zikran`).
    - Urdu Announcements & Subheadings: `AlQalam Taj Nastaleeq` (`.font-alqalam-taj` / `.font-taj`).
+   - Intimate English ceremonial accents: `Marcellus` (`.font-marcellus`) and `Italianno` (`.font-script`) — scoped to redesigned pages/homepage only.
    - Strictly enforce `letter-spacing: normal !important; word-spacing: normal !important;` on all Nastaliq styles.
    - Urdu content aligns right-to-left (`text-start` with `dir="rtl"`).
-6. **Physical Luxury Envelope:** Displayed strictly in true landscape format (`aspect-[2282/1388]`, max-width `650px`) with procedural wax cracking, ambient halo, and gold seal hotspot.
-7. **Sacred Marriage Verse Sticker:** Surah Ar-Rum (30:21) sticker present and prominent across ceremony pages.
-8. **Single-Event Locking:** Guests with single-event tier (`walima`, `nikkah`, `baraat`) are strictly locked (`&nav=0`): no top navbar, no other event explorer, no main card backlinks.
-9. **Audio Engine:** Background audio streams `wedding-song-opt.mp3` with procedural Web Audio wax crack SFX and persistent audio controllers on every page.
-
+7. **Envelope Experience:** `WaxSealEnvelope.tsx` uses `mandala-envelope-desktop/mobile.webp`, semantic keyboard-accessible activation (`role="button"`, Enter/Space), reduced-motion guards, and a `min-h-9` skip button.
+8. **Sacred Marriage Verse Sticker:** Surah Ar-Rum (30:21) rendered via `/assets/calligraphy/quranic-marriage-verse.webp` on all ceremony heroes. **Never use `/assets/mandalas/geometric-star-ornament.webp` as a background/watermark — that asset is actually the "And We Created You in Pairs" sticker.** Use `decorative-golden-mandala.webp` for the golden mandala ornament.
+9. **Navigation Locking:** Single-event tiers (`walima`, `nikkah`, `baraat`) are permanently locked. All invited/personalized pages (`?invite=` or `?to=`) are locked by default; navigation appears only with explicit `&nav=1` (host `/admin` link control).
+10. **Audio Engine:** Default track `/assets/audio/wedding-song-opt.mp3` at 0s (Nikkah, Homepage). Walima & Baraat use `/assets/audio/mehndi-laga-ke-rakhna-instrumental.mp3` starting at **11 seconds** via `weddingAudio.setTrack(src, 11)`. Persistent `AudioController` on every page; procedural Web Audio SFX remain.
+11. **Backgrounds:** `HeirloomAmbientBackground` honors `ceremony`: Walima and Baraat share the champagne-gold gradient + rotating `decorative-golden-mandala.webp`; Nikkah/default/Homepage render the legacy Moroccan pattern + dual `gdj-*` mandalas.
+12. **Quality Gates Before Push:** `pnpm lint` (0 errors), `pnpm prebuild` (`tsc --noEmit`), `pnpm build` (0 errors), plus guest-lock and Nikkah-guard checks.

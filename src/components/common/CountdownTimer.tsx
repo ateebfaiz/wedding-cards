@@ -14,12 +14,17 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
   const [countdown, setCountdown] = useState<CountdownState>(() => calculateCountdown(targetDateISO));
 
   useEffect(() => {
-    setIsMounted(true);
-    setCountdown(calculateCountdown(targetDateISO));
+    const initialTimer = setTimeout(() => {
+      setIsMounted(true);
+      setCountdown(calculateCountdown(targetDateISO));
+    }, 0);
     const timer = setInterval(() => {
       setCountdown(calculateCountdown(targetDateISO));
     }, 1000);
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(timer);
+    };
   }, [targetDateISO]);
 
   // 1. STATE: Happening Now / Happening Today (Countdown times up and celebration is underway)
@@ -80,7 +85,7 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
         {/* Completed Gracefully Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DFBF73]/15 border border-[#DFBF73]/60 text-[#35050C] mb-3.5 shadow-2xs">
           <span className="text-xs">✨</span>
-          <span className="text-[11px] sm:text-xs font-cinzel font-black uppercase tracking-[0.2em] text-[#8B0000]">
+          <span className="text-[11px] sm:text-xs font-cinzel font-black uppercase tracking-[0.2em] text-[var(--ceremony-label,#8B0000)]">
             {lang === 'ur'
               ? 'بحسن و خوبی پایہ تکمیل کو پہنچی • ہمیشہ شاد و آباد'
               : 'Happily Ever After • Event Concluded Gracefully'}
@@ -111,7 +116,7 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
         {/* Golden Blessing Seal */}
         <div className="flex items-center justify-center gap-2 mt-4 text-[#8B6B38]">
           <span className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[#DFBF73]" />
-          <span className="text-xs font-cinzel font-bold tracking-widest text-[#8B0000]">
+          <span className="text-xs font-cinzel font-bold tracking-widest text-[var(--ceremony-label,#8B0000)]">
             آمین • ALHAMDULILLAH • HAPPILY EVER AFTER
           </span>
           <span className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[#DFBF73]" />
@@ -145,7 +150,7 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
       <div className="flex items-center justify-center gap-2 mb-3">
         <span className="w-8 h-[1px] bg-[#DFBF73]" />
         <span
-          className={`text-xs uppercase tracking-[0.25em] text-[#8B0000] font-black ${
+          className={`text-xs uppercase tracking-[0.25em] text-[var(--ceremony-label,#8B0000)] font-black ${
             lang === 'ur' ? 'font-taj text-sm' : 'font-cinzel'
           }`}
         >
@@ -156,7 +161,7 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
 
       <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-sm w-full text-center">
         {/* Days */}
-        <div className="bg-[#FAF7F2] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
+        <div className="bg-[var(--ceremony-wash,#FAF7F2)] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
           <span
             suppressHydrationWarning
             className="font-cinzel text-2xl sm:text-3xl text-[#35050C] font-extrabold leading-tight"
@@ -173,7 +178,7 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
         </div>
 
         {/* Hours */}
-        <div className="bg-[#FAF7F2] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
+        <div className="bg-[var(--ceremony-wash,#FAF7F2)] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
           <span
             suppressHydrationWarning
             className="font-cinzel text-2xl sm:text-3xl text-[#35050C] font-extrabold leading-tight"
@@ -190,7 +195,7 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
         </div>
 
         {/* Minutes */}
-        <div className="bg-[#FAF7F2] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
+        <div className="bg-[var(--ceremony-wash,#FAF7F2)] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
           <span
             suppressHydrationWarning
             className="font-cinzel text-2xl sm:text-3xl text-[#35050C] font-extrabold leading-tight"
@@ -207,10 +212,10 @@ export function CountdownTimer({ targetDateISO, lang }: CountdownTimerProps) {
         </div>
 
         {/* Seconds */}
-        <div className="bg-[#FAF7F2] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
+        <div className="bg-[var(--ceremony-wash,#FAF7F2)] border-2 border-[#DFBF73]/60 rounded-2xl py-2.5 px-1.5 flex flex-col items-center shadow-xs">
           <span
             suppressHydrationWarning
-            className="font-cinzel text-2xl sm:text-3xl text-[#8B0000] font-extrabold leading-tight"
+            className="font-cinzel text-2xl sm:text-3xl text-[var(--ceremony-label,#8B0000)] font-extrabold leading-tight"
           >
             {countdown.seconds.toString().padStart(2, '0')}
           </span>

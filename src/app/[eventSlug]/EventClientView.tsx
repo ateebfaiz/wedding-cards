@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { WeddingConfig, WeddingEvent, SupportedLanguage } from '@/types/wedding';
 import { EventNavigationHeader } from '@/components/navigation/EventNavigationHeader';
 import { EventHero } from '@/components/events/EventHero';
+import { CeremonyInvitation } from '@/components/events/CeremonyInvitation';
 import { CountdownTimer } from '@/components/common/CountdownTimer';
 import { ScheduleTimeline } from '@/components/events/ScheduleTimeline';
 import { VenueCard } from '@/components/events/VenueCard';
@@ -13,11 +14,12 @@ import { TravelGuide } from '@/components/events/TravelGuide';
 import { MeetingPointCard } from '@/components/events/MeetingPointCard';
 import { BaraatStatusCard } from '@/components/events/BaraatStatusCard';
 import { ActionRow } from '@/components/events/ActionRow';
-import { filterEventsForTier } from '@/lib/audience';
+import { filterEventsForTier, GuestAccessTier } from '@/lib/audience';
 import { HeirloomAmbientBackground } from '@/components/backgrounds/HeirloomAmbientBackground';
 import { AudioController } from '@/components/layout/AudioController';
 import { WaxSealEnvelope } from '@/components/envelope/WaxSealEnvelope';
 import { fireWeddingConfetti } from '@/lib/confetti';
+import { weddingAudio } from '@/lib/audio';
 import {
   ShieldAlert,
   ArrowLeft,
@@ -36,15 +38,31 @@ function EventClientViewContent({ config, event }: EventClientViewProps) {
   const searchParams = useSearchParams();
   const [lang, setLang] = useState<SupportedLanguage>(config.meta.defaultLanguage || 'en');
 
-  const tier = (searchParams.get('invite') as any) || 'all';
+  const inviteParam = searchParams.get('invite');
+  const tier: GuestAccessTier =
+    inviteParam === 'walima' || inviteParam === 'baraat' || inviteParam === 'nikkah' || inviteParam === 'reception'
+      ? inviteParam
+      : 'all';
   const navParam = searchParams.get('nav');
   const guestName = searchParams.get('to') || '';
 
   // Single-event tiers are strictly locked: no navigation bar and no browsing other events
   const isSingleEventTier = tier === 'walima' || tier === 'nikkah' || tier === 'baraat';
 
-  // Navigation is allowed ONLY for multi-event guests and when admin did not disable it (&nav=0)
-  const allowNavigation = !isSingleEventTier && navParam !== '0' && navParam !== 'false';
+  // Invited / personalized pages are locked by default; navigation requires an explicit &nav=1
+  const hasInvitationParams = searchParams.has('to') || searchParams.has('invite');
+  const navExplicitlyEnabled = navParam === '1' || navParam === 'true';
+  const navExplicitlyDisabled = navParam === '0' || navParam === 'false';
+  const allowNavigation = isSingleEventTier
+    ? false
+    : navExplicitlyEnabled
+    ? true
+    : navExplicitlyDisabled
+    ? false
+    : !hasInvitationParams;
+
+  // Redesigned ceremony experience is gated to Walima & Baraat; Nikkah stays pixel-identical
+  const isRedesignedCeremony = event.slug === 'walima' || event.slug === 'baraat';
 
   const { allowedOrder } = filterEventsForTier(config, tier);
   const isAllowed = allowedOrder.includes(event.id) || allowedOrder.includes(event.slug);
@@ -62,16 +80,19 @@ function EventClientViewContent({ config, event }: EventClientViewProps) {
   const [hasCheckedStorage, setHasCheckedStorage] = useState(false);
 
   useEffect(() => {
-    const autoOpen = searchParams.get('opened') === 'true';
-    if (!isDirectGuestLink) {
-      const stored = sessionStorage.getItem(`envelope_opened_${config.meta.id}_${event.slug}`);
-      if (stored === 'true' || autoOpen) {
+    const timer = setTimeout(() => {
+      const autoOpen = searchParams.get('opened') === 'true';
+      if (!isDirectGuestLink) {
+        const stored = sessionStorage.getItem(`envelope_opened_${config.meta.id}_${event.slug}`);
+        if (stored === 'true' || autoOpen) {
+          setIsOpened(true);
+        }
+      } else if (autoOpen) {
         setIsOpened(true);
       }
-    } else if (autoOpen) {
-      setIsOpened(true);
-    }
-    setHasCheckedStorage(true);
+      setHasCheckedStorage(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [config.meta.id, event.slug, isDirectGuestLink, searchParams]);
 
   const handleOpenComplete = () => {
@@ -93,6 +114,15 @@ function EventClientViewContent({ config, event }: EventClientViewProps) {
     }
   }, [event.slug, isOpened]);
 
+  // Configure ceremony-specific music: Walima & Baraat use the Mehndi instrumental from 11s
+  useEffect(() => {
+    if (isRedesignedCeremony) {
+      weddingAudio.setTrack('/assets/audio/mehndi-laga-ke-rakhna-instrumental.mp3', 11);
+    } else {
+      weddingAudio.setTrack('/assets/audio/wedding-song-opt.mp3', 0);
+    }
+  }, [event.slug, isRedesignedCeremony]);
+
   if (!hasCheckedStorage) {
     return <div className="min-h-screen bg-[#F8F5EE]" />;
   }
@@ -103,7 +133,10 @@ function EventClientViewContent({ config, event }: EventClientViewProps) {
       dir={lang === 'ur' ? 'rtl' : 'ltr'}
     >
       {/* Full-Bleed Islamic Arch Backdrop Fill-In for Mobile & Desktop */}
-      <HeirloomAmbientBackground variant="invitation" />
+      <HeirloomAmbientBackground
+        variant="invitation"
+        ceremony={event.slug === 'walima' || event.slug === 'baraat' ? event.slug : 'nikkah'}
+      />
 
       {/* Interactive Glowing Envelope Opening Experience for Guest Invitations */}
       {!isOpened && (
@@ -182,6 +215,15 @@ function EventClientViewContent({ config, event }: EventClientViewProps) {
               </Link>
             )}
           </div>
+        ) : isRedesignedCeremony ? (
+          <CeremonyInvitation
+            config={config}
+            event={event}
+            lang={lang}
+            guestName={guestName}
+            allowNavigation={allowNavigation}
+            otherEvents={otherEvents}
+          />
         ) : (
           /* Full Independent Stationery Canvas */
           <div className="w-full flex flex-col items-center space-y-6">

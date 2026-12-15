@@ -141,3 +141,81 @@ body {
 .animate-spin-slow-cw {
   animation: spinClockwise 80s linear infinite;
 }
+
+/* Intimate Ceremony Display Typography (Walima & Baraat) */
+.font-marcellus {
+  font-family: 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+.font-script {
+  font-family: 'Italianno', 'Cormorant Garamond', cursive;
+  letter-spacing: normal;
+  line-height: 1.1;
+}
+
+/* Ceremony-scoped Animations (do not alter legacy classes) */
+@keyframes ceremonyRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ceremony-rise {
+  animation: ceremonyRise 0.7s ease-out both;
+}
+
+.ceremony-fade {
+  animation: ceremonyFade 0.6s ease-out both;
+}
+
+@keyframes ceremonyFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes discSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-disc-spin {
+  animation: discSpin 4s linear infinite;
+}
+
+@keyframes spinCounterClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-spin-slow-ccw {
+  animation: spinCounterClockwise 100s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceremony-rise,
+  .ceremony-fade,
+  .animate-disc-spin,
+  .animate-spin-slow-ccw,
+  .animate-spin-slow-cw,
+  .animate-slow-drift {
+    animation: none !important;
+  }
+}

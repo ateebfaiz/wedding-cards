@@ -9,15 +9,20 @@ export function AudioController() {
 
   useEffect(() => {
     // Check initial state
-    const state = weddingAudio.getState();
-    setIsPlaying(state.isPlaying && !state.isMuted);
+    const initialTimer = setTimeout(() => {
+      const state = weddingAudio.getState();
+      setIsPlaying(state.isPlaying && !state.isMuted);
+    }, 0);
 
     const interval = setInterval(() => {
       const s = weddingAudio.getState();
       setIsPlaying(s.isPlaying && !s.isMuted);
     }, 500);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
   }, []);
 
   const handleToggle = (e: React.MouseEvent) => {
